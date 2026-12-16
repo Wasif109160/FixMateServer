@@ -8,6 +8,8 @@ const statsRoutes = require('./routes/stats.routes');
 const usersRoutes = require('./routes/users.routes');
 const bookingsRoutes = require('./routes/bookings.routes');
 const adminRoutes = require('./routes/admin.routes');
+const paymentsRoutes = require('./routes/payments.routes');
+const webhookRoutes = require('./routes/webhook.routes');
 
 const app = express();
 
@@ -25,7 +27,8 @@ app.use(
 );
 app.use(morgan('dev'));
 
-// Stripe webhook route will be mounted BEFORE express.json() in Phase 8
+// Stripe webhook must be mounted BEFORE express.json() so raw body is preserved
+app.use('/api/webhooks', webhookRoutes);
 
 app.use(express.json({ limit: '1mb' }));
 
@@ -38,6 +41,7 @@ app.use('/api/stats', statsRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/bookings', bookingsRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/payments', paymentsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
