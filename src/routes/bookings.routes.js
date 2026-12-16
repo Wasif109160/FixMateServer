@@ -2,25 +2,13 @@ const express = require('express');
 const { getDb } = require('../config/db');
 const { verifyToken, verifyCustomer, verifyTechnician } = require('../middleware/auth');
 const { AppError, asyncHandler, parseObjectId } = require('../utils/errors');
+const {
+  ACTIVE_BOOKING_STATUSES,
+  canTransitionStatus,
+  isTodayOrFuture,
+} = require('../utils/bookingRules');
 
 const router = express.Router();
-
-const ACTIVE_BOOKING_STATUSES = ['requested', 'accepted', 'in-progress'];
-const TECHNICIAN_TRANSITIONS = {
-  requested: ['accepted', 'rejected'],
-  accepted: ['in-progress'],
-  'in-progress': ['completed'],
-};
-
-function isTodayOrFuture(dateStr) {
-  const parsed = new Date(dateStr);
-  if (Number.isNaN(parsed.getTime())) return false;
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const target = new Date(parsed);
-  target.setHours(0, 0, 0, 0);
-  return target >= today;
-}
 
 // CUSTOMER: POST /api/bookings
 router.post(
@@ -207,8 +195,7 @@ router.patch(
       );
     }
 
-    const allowedNext = TECHNICIAN_TRANSITIONS[booking.status] || [];
-    if (!allowedNext.includes(status)) {
+    if (!canTransitionStatus(booking.status, status)) {
       throw new AppError(
         `Invalid status transition from '${booking.status}' to '${status}'`,
         400
