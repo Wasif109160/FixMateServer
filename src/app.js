@@ -6,6 +6,7 @@ const { allowedOrigins } = require('./config/env');
 const servicesRoutes = require('./routes/services.routes');
 const statsRoutes = require('./routes/stats.routes');
 const usersRoutes = require('./routes/users.routes');
+const bookingsRoutes = require('./routes/bookings.routes');
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.get('/api/health', (req, res) => {
 app.use('/api/services', servicesRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/users', usersRoutes);
+app.use('/api/bookings', bookingsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
