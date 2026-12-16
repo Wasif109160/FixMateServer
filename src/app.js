@@ -7,6 +7,7 @@ const servicesRoutes = require('./routes/services.routes');
 const statsRoutes = require('./routes/stats.routes');
 const usersRoutes = require('./routes/users.routes');
 const bookingsRoutes = require('./routes/bookings.routes');
+const adminRoutes = require('./routes/admin.routes');
 
 const app = express();
 
@@ -36,6 +37,7 @@ app.use('/api/services', servicesRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/bookings', bookingsRoutes);
+app.use('/api/admin', adminRoutes);
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
