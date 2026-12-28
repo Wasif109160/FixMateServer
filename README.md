@@ -86,9 +86,10 @@ npm run seed
 ### Stripe Webhook
 - `POST /api/webhooks/stripe` — Raw-body webhook mounted before `express.json()`, handling `checkout.session.completed`
 
-## Deployment (Vercel)
+## Deployment (Vercel & Render)
 
-- `vercel.json` is configured to route all requests to `src/index.js` (which exports the Express `app`).
+- **Vercel:** `vercel.json` is configured to route all requests to `src/index.js` (which exports the Express `app`).
+- **Render:** `render.yaml` is included with `buildCommand: npm install`, `startCommand: npm start`, and `healthCheckPath: /api/health`.
 - Set `CLIENT_URL` to include your production client URL.
 - Configure a Stripe Test Mode webhook pointing to `https://<your-server-domain>/api/webhooks/stripe` listening for `checkout.session.completed`, and set `STRIPE_WEBHOOK_SECRET`.
 - Stripe test card: **`4242 4242 4242 4242`**.
